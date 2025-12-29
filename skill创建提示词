@@ -1,0 +1,69 @@
+我们编写一个java的项目架构的claudecode skills ; 
+这个skills是当需要进行jar依赖管理时参考这里
+
+## 依赖 
+- 模型框架默认使用spring-ai , 除非显式说明需要使用langchain4j时 
+- agentic框架默认使用langgraph4j , 除非显式说明需要使用langchain4j时
+- 模型默认使用deepseek 
+- 当需要使用springboot相关依赖时, 可以通过浏览: https://start.spring.io/metadata/client 这个api来获取相应的groupId和artifactId 
+
+### bom 
+- org.springframework.boot:spring-boot-starter-parent 4.0.1 
+- org.springframework.ai:spring-ai-bom 2.0.0-M1
+- org.bsc.langgraph4j:langgraph4j-parent 1.7.8
+- dev.langchain4j:langchain4j-parent 1.10.0
+
+### 具体依赖 - 持久化框架使用spring-data-jpa
+```xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-data-jpa</artifactId>
+</dependency>
+```
+
+- 数据库默认使用mysql
+```xml
+  <dependency>
+  <groupId>com.mysql</groupId>
+  <artifactId>mysql-connector-j</artifactId>
+  </dependency>
+```
+
+- 模型默认使用deepseek
+```xml
+  <!-- deepseek -->
+  <dependency>
+      <groupId>org.springframework.ai</groupId>
+      <artifactId>spring-ai-starter-model-deepseek</artifactId>
+  </dependency>
+  <!-- openai -->
+  <dependency>
+      <groupId>org.springframework.ai</groupId>
+      <artifactId>spring-ai-starter-model-openai</artifactId>
+  </dependency>
+```
+- langgraph4j持久化使用mysql-saver
+```xml
+  <dependency>
+  <groupId>org.bsc.langgraph4j</groupId>
+  <artifactId>langgraph4j-core</artifactId>
+  </dependency>
+  <dependency>
+  <groupId>org.bsc.langgraph4j</groupId>
+  <artifactId>langgraph4j-mysql-saver</artifactId>
+  </dependency>
+```
+- 对象转化 
+```xml
+  <!-- https://mvnrepository.com/artifact/org.mapstruct/mapstruct -->
+  <dependency>
+      <groupId>org.mapstruct</groupId>
+      <artifactId>mapstruct</artifactId>
+      <version>1.6.3</version>
+  </dependency>
+  <dependency>
+      <groupId>org.mapstruct</groupId>
+      <artifactId>mapstruct-processor</artifactId>
+      <scope>provided</scope>
+  </dependency>
+```
